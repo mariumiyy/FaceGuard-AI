@@ -1,142 +1,135 @@
-# @vitejs/plugin-react [![npm](https://img.shields.io/npm/v/@vitejs/plugin-react.svg)](https://npmjs.com/package/@vitejs/plugin-react)
+# FaceGuard AI
+### Automated Classroom Attendance System Using Face Recognition and Anti-Spoofing
 
-The default Vite plugin for React projects.
+FaceGuard AI is an automated classroom attendance system designed to reduce manual attendance effort and prevent proxy attendance using face recognition, anti-spoofing techniques, and biometric data protection.
 
-- enable [Fast Refresh](https://www.npmjs.com/package/react-refresh) in development (requires react >= 16.9)
-- use the [automatic JSX runtime](https://legacy.reactjs.org/blog/2020/09/22/introducing-the-new-jsx-transform.html)
-- use custom Babel plugins/presets
-- small installation size
+## Project Overview
 
-```js
-// vite.config.js
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
+The system combines facial recognition with liveness detection to verify student identities before recording attendance. It also incorporates security and privacy measures to protect biometric information.
 
-export default defineConfig({
-  plugins: [react()],
-})
+## Key Features
+
+- **Face Recognition:** Identifies enrolled students using facial embeddings.
+- **Face Detection:** Uses MTCNN for face detection.
+- **FaceNet Embeddings:** Extracts facial features for identity matching.
+- **Anti-Spoofing:** Uses EAR-based blink detection and LBP texture analysis.
+- **Automated Attendance:** Records attendance after successful verification.
+- **Biometric Security:** Includes encrypted biometric storage.
+- **Student Management:** Supports student enrollment and management.
+- **Attendance Records:** Maintains attendance information.
+- **Model Evaluation:** Provides evaluation and performance analysis.
+
+## Technologies Used
+
+- Python
+- React
+- TypeScript
+- FaceNet
+- MTCNN
+- OpenCV
+- Streamlit / Web Interface
+- SQLite
+- PyTest
+
+## Project Structure
+
+```text
+FaceGuard-AI/
+│
+├── docs/
+├── frontend/
+├── src/
+├── tests/
+├── app.py
+├── server.py
+├── config.py
+├── encryption.py
+├── requirements.txt
+├── package.json
+├── pytest.ini
+├── .env.example
+├── .gitignore
+├── DATASET_DESCRIPTION.md
+├── CCP_PROJECT_REPORT.md
+└── README.md
 ```
 
-## Options
+## Installation
 
-### include/exclude
+### 1. Clone the Repository
 
-Includes `.js`, `.jsx`, `.ts` & `.tsx` by default. This option can be used to add fast refresh to `.mdx` files:
-
-```js
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
-import mdx from '@mdx-js/rollup'
-
-export default defineConfig({
-  plugins: [
-    { enforce: 'pre', ...mdx() },
-    react({ include: /\.(mdx|js|jsx|ts|tsx)$/ }),
-  ],
-})
+```bash
+git clone https://github.com/mariumiyy/FaceGuard-AI.git
+cd FaceGuard-AI
 ```
 
-> `node_modules` are never processed by this plugin (but esbuild will)
+### 2. Set Up Python Environment
 
-### jsxImportSource
-
-Control where the JSX factory is imported from. Default to `'react'`
-
-```js
-react({ jsxImportSource: '@emotion/react' })
+```bash
+python -m venv .venv
 ```
 
-### jsxRuntime
+Activate the environment on Windows:
 
-By default, the plugin uses the [automatic JSX runtime](https://legacy.reactjs.org/blog/2020/09/22/introducing-the-new-jsx-transform.html). However, if you encounter any issues, you may opt out using the `jsxRuntime` option.
-
-```js
-react({ jsxRuntime: 'classic' })
+```bash
+.venv\Scripts\activate
 ```
 
-### babel
+### 3. Install Python Dependencies
 
-The `babel` option lets you add plugins, presets, and [other configuration](https://babeljs.io/docs/en/options) to the Babel transformation performed on each included file.
-
-```js
-react({
-  babel: {
-    presets: [...],
-    // Your plugins run before any built-in transform (eg: Fast Refresh)
-    plugins: [...],
-    // Use .babelrc files
-    babelrc: true,
-    // Use babel.config.js files
-    configFile: true,
-  }
-})
+```bash
+pip install -r requirements.txt
 ```
 
-Note: When not using plugins, only esbuild is used for production builds, resulting in faster builds.
+### 4. Install Frontend Dependencies
 
-#### Proposed syntax
+Navigate to the frontend directory and install the dependencies using npm.
 
-If you are using ES syntax that are still in proposal status (e.g. class properties), you can selectively enable them with the `babel.parserOpts.plugins` option:
-
-```js
-react({
-  babel: {
-    parserOpts: {
-      plugins: ['decorators-legacy'],
-    },
-  },
-})
+```bash
+cd frontend
+npm install
 ```
 
-This option does not enable _code transformation_. That is handled by esbuild.
+Use the project's configured development script to start the frontend.
 
-**Note:** TypeScript syntax is handled automatically.
+## Testing
 
-Here's the [complete list of Babel parser plugins](https://babeljs.io/docs/en/babel-parser#ecmascript-proposalshttpsgithubcombabelproposals).
+Run the automated tests using:
 
-### reactRefreshHost
-
-The `reactRefreshHost` option is only necessary in a module federation context. It enables HMR to work between a remote & host application. In your remote Vite config, you would add your host origin:
-
-```js
-react({ reactRefreshHost: 'http://localhost:3000' })
+```bash
+pytest -v
 ```
 
-Under the hood, this simply updates the React Fash Refresh runtime URL from `/@react-refresh` to `http://localhost:3000/@react-refresh` to ensure there is only one Refresh runtime across the whole application. Note that if you define `base` option in the host application, you need to include it in the option, like: `http://localhost:3000/{base}`.
+## Security and Privacy
 
-## Middleware mode
+- Biometric information is protected using encryption mechanisms.
+- Environment variables are used for sensitive configuration.
+- Private keys, local databases, and personal biometric data should not be uploaded to the repository.
+- Student consent and responsible handling of biometric information are important considerations.
 
-In [middleware mode](https://vite.dev/config/server-options.html#server-middlewaremode), you should make sure your entry `index.html` file is transformed by Vite. Here's an example for an Express server:
+## Project Documentation
 
-```js
-app.get('/', async (req, res, next) => {
-  try {
-    let html = fs.readFileSync(path.resolve(root, 'index.html'), 'utf-8')
+Additional project documentation is available in the `docs/` directory and the repository root, including:
 
-    // Transform HTML using Vite plugins.
-    html = await viteServer.transformIndexHtml(req.url, html)
+- Dataset Description
+- Consent Form Template
+- Project Report
+- Demo Presentation Outline
+- Individual Contribution Template
 
-    res.send(html)
-  } catch (e) {
-    return next(e)
-  }
-})
-```
+## Academic Project
 
-Otherwise, you'll probably get this error:
+**Course:** Artificial Intelligence  
+**Project:** FaceGuard – Automated Classroom Attendance System  
+**Department:** Computer Science  
+**University:** Bahria University, Lahore Campus
 
-```
-Uncaught Error: @vitejs/plugin-react can't detect preamble. Something is wrong.
-```
+## Contributors
 
-### disableOxcRecommendation
+- Areeba Fatima
+- Janeeta Khalil
+- Marium Javed
 
-If set, disables the recommendation to use `@vitejs/plugin-react-oxc` (which is shown when `rolldown-vite` is detected and `babel` is not configured).
+## License
 
-## Consistent components exports
-
-For React refresh to work correctly, your file should only export React components. You can find a good explanation in the [Gatsby docs](https://www.gatsbyjs.com/docs/reference/local-development/fast-refresh/#how-it-works).
-
-If an incompatible change in exports is found, the module will be invalidated and HMR will propagate. To make it easier to export simple constants alongside your component, the module is only invalidated when their value changes.
-
-You can catch mistakes and get more detailed warning with this [eslint rule](https://github.com/ArnaudBarre/eslint-plugin-react-refresh).
+This project is licensed under the MIT License. See the `LICENSE` file for details.
