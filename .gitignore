@@ -1,0 +1,27 @@
+# Python environments & cache
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Environment variables & local secrets
+.env
+data/keys/*.key
+
+# Local database, exported reports, and test datasets
+data/db/*.db
+data/db/*.sqlite*
+data/exports/*.csv
+data/eval_samples/*
+!data/db/.gitkeep
+!data/keys/.gitkeep
+!data/exports/.gitkeep
+!data/eval_samples/.gitkeep
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
