@@ -1,3 +1,4 @@
+
 # Python environments & cache
 venv/
 .venv/
@@ -6,19 +7,30 @@ __pycache__/
 *$py.class
 .pytest_cache/
 
-# Environment variables & local secrets
+# Environment variables & secrets
 .env
-data/keys/*.key
+.env.*
+!.env.example
+*.key
+*.pem
+*.secret
 
-# Local database, exported reports, and test datasets
-data/db/*.db
-data/db/*.sqlite*
-data/exports/*.csv
-data/eval_samples/*
-!data/db/.gitkeep
+# Private databases and biometric data
+data/keys/
+data/db/
+data/exports/
+data/eval_samples/
+
+# Preserve empty folders
 !data/keys/.gitkeep
+!data/db/.gitkeep
 !data/exports/.gitkeep
 !data/eval_samples/.gitkeep
+
+# Frontend dependencies
+node_modules/
+frontend/node_modules/
+frontend/dist/
 
 # IDE & OS files
 .vscode/
